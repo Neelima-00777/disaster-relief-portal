@@ -1,0 +1,84 @@
+/* 🌫️ Glassmorphism Style */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #111827, #1e293b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #fff;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  width: 350px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 10px;
+  margin-top: 0.3rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.btn {
+  background: #3b82f6;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn:hover {
+  background: #2563eb;
+}
+
+/* Profile Page */
+.profile-card {
+  width: 400px;
+  text-align: center;
+}
+
+.profile-photo img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #3b82f6;
+  margin-bottom: 1rem;
+}
+
+#photo-upload {
+  margin-top: 0.5rem;
+  color: #cbd5e1;
+}
+
+.profile-info p {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}

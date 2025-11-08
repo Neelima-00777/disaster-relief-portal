@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Relief Portal - Login</title>
+  <link rel="stylesheet" href="style1.css" />
+</head>
+<body class="login-body">
+
+  <div class="glass-card">
+    <h2>Disaster Relief Portal</h2>
+    <form id="login-form">
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required />
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+
+  <script>
+    // Fake login system
+    const loginForm = document.getElementById("login-form");
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (email.includes("admin")) {
+        localStorage.setItem("role", "Admin");
+        localStorage.setItem("name", "Admin User");
+        localStorage.setItem("email", email);
+        window.location.href = "profile.html";
+      } else if (email.includes("volunteer")) {
+        localStorage.setItem("role", "Volunteer");
+        localStorage.setItem("name", "Volunteer User");
+        localStorage.setItem("email", email);
+        window.location.href = "profile.html";
+      } else {
+        alert("Invalid credentials. Use admin@demo or volunteer@demo.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile - Disaster Relief Portal</title>
+  <link rel="stylesheet" href="style1.css" />
+</head>
+<body class="dashboard-body">
+
+  <div class="profile-card glass-card">
+    <h2>User Profile</h2>
+    <div class="profile-photo">
+      <img id="photo-preview" src="assets/default-user.png" alt="Profile Photo" />
+      <input type="file" id="photo-upload" accept="image/*" />
+    </div>
+    <div class="profile-info">
+      <p><strong>Name:</strong> <span id="user-name"></span></p>
+      <p><strong>Role:</strong> <span id="user-role"></span></p>
+      <p><strong>Email:</strong> <span id="user-email"></span></p>
+    </div>
+    <button id="logout-btn" class="btn">Logout</button>
+  </div>
+
+  <script>
+    // Load user info from localStorage
+    document.getElementById("user-name").textContent = localStorage.getItem("name");
+    document.getElementById("user-role").textContent = localStorage.getItem("role");
+    document.getElementById("user-email").textContent = localStorage.getItem("email");
+
+    // Image upload + preview
+    const upload = document.getElementById("photo-upload");
+    const preview = document.getElementById("photo-preview");
+    upload.addEventListener("change", () => {
+      const file = upload.files[0];
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+      }
+    });
+
+    // Logout
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

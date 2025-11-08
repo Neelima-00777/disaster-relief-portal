@@ -1,0 +1,60 @@
+/* style.css - glass-style theme (condensed for brevity) */
+:root {
+  --glass-bg: rgba(255,255,255,0.06);
+  --accent: #4e73df;
+  --muted: rgba(255,255,255,0.7);
+}
+
+*{box-sizing:border-box}
+body,html{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+.bg-circles, .dashboard-bg{
+  position:fixed;inset:0;z-index:0;overflow:hidden;
+}
+.circle{position:absolute;border-radius:50%;opacity:0.25;animation:float 14s ease-in-out infinite}
+.circle1{width:260px;height:260px;background:var(--accent);top:8%;left:6%}
+.circle2{width:180px;height:180px;background:#1cc88a;top:60%;left:72%}
+.circle3{width:200px;height:200px;background:#f6c23e;top:26%;left:80%}
+.circle4{width:180px;height:180px;background:#e74a3b;top:70%;left:10%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+
+/* Login card */
+.login-body{display:flex;align-items:center;justify-content:center;height:100vh;background:linear-gradient(135deg,#070a1a,#0b1220)}
+.login-card{position:relative;z-index:1;width:360px;padding:28px;border-radius:14px;background:var(--glass-bg);box-shadow:0 12px 40px rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.06);text-align:center}
+.login-card h1{margin:0 0 6px;color:#fff}
+.subtitle{color:#cbd5e1;margin:0 0 16px}
+.login-card input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:rgba(255,255,255,0.04);color:#fff}
+.login-card button{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),#1cc88a);color:#fff;font-weight:600;cursor:pointer}
+.error{color:#ff6b6b}
+
+/* App layout */
+.app{position:relative;z-index:1;max-width:1200px;margin:28px auto;display:flex;border-radius:14px;background:var(--glass-bg);backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,0.6);overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+.sidebar{width:260px;padding:20px;background:linear-gradient(180deg,rgba(0,0,0,0.08),transparent)}
+.sidebar h2{color:var(--accent);margin:0 0 14px}
+.sidebar nav ul{list-style:none;padding:0;margin:0}
+.sidebar nav li{padding:10px;border-radius:8px;color:var(--muted);cursor:pointer;margin-bottom:6px}
+.sidebar nav li.active, .sidebar nav li:hover{background:rgba(255,255,255,0.04);color:#fff}
+.sidebar-footer{position:absolute;bottom:18px;left:20px;right:20px}
+#role-badge{font-size:13px;color:#cbd5e1;margin-bottom:10px}
+.btn{padding:8px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+.small{font-size:13px;padding:6px 10px}
+
+/* Main */
+.main{flex:1;padding:20px;min-height:60vh}
+.main-header{display:flex;align-items:center;justify-content:space-between}
+.stats{display:flex;gap:10px}
+.stat-card{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:#fff}
+.section{display:none}
+.section.active{display:block}
+.list{margin-top:12px}
+.card{background:rgba(255,255,255,0.04);padding:12px;border-radius:10px}
+input,textarea{padding:8px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:#fff;width:100%;margin-top:6px}
+#mapid{height:420px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);margin-top:12px}
+
+/* small screens */
+@media (max-width:900px){
+  .app{flex-direction:column;margin:12px}
+  .sidebar{width:100%;display:flex;flex-direction:row;gap:12px;padding:12px;overflow:auto}
+  .sidebar nav ul{display:flex;gap:8px}
+  .main{padding:12px}
+  #mapid{height:300px}
+}

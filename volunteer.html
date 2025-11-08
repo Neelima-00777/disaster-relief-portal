@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Volunteer Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: white;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.8rem;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    table {
+      width: 95%;
+      margin: 1rem auto;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    button {
+      background: #28a745;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    #map {
+      width: 95%;
+      height: 400px;
+      margin: 1rem auto;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>Volunteer Dashboard 🧑‍🚒</header>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Message</th>
+        <th>Location</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="alertsTable"></tbody>
+  </table>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-database.js";
+
+    const alertsRef = ref(db, "sosAlerts");
+    const tableBody = document.getElementById("alertsTable");
+    const map = L.map("map").setView([13.0827, 80.2707], 6);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+    }).addTo(map);
+
+    onValue(alertsRef, (snapshot) => {
+      tableBody.innerHTML = "";
+      map.eachLayer((layer) => { if (layer instanceof L.Marker) map.removeLayer(layer); });
+
+      snapshot.forEach((child) => {
+        const key = child.key;
+        const data = child.val();
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${data.name}</td>
+          <td>${data.message}</td>
+          <td>${data.latitude.toFixed(2)}, ${data.longitude.toFixed(2)}</td>
+          <td>
+            ${data.status === "Pending"
+              ? `<button onclick="markRescued('${key}')">✅ Mark Rescued</button>`
+              : "✔️ Rescued"}
+          </td>
+        `;
+        tableBody.appendChild(row);
+
+        const marker = L.circleMarker([data.latitude, data.longitude], {
+          color: data.status === "Pending" ? "red" : "green",
+          radius: 8,
+          fillOpacity: 0.8
+        }).addTo(map);
+        marker.bindPopup(`<b>${data.name}</b><br>${data.message}<br>Status: ${data.status}`);
+      });
+    });
+
+    window.markRescued = async function(key) {
+      const updateRef = ref(db, "sosAlerts/" + key);
+      await update(updateRef, { status: "Rescued" });
+      alert("Rescue status updated ✅");
+    };
+  </script>
+  <script type="module" src="./firebase-config.js"></script>
+  <script src="volunteer.js"></script>
+
+
+</body>
+</html>
